@@ -3,8 +3,6 @@
   <head>
     <meta charset="UTF-8" />
     <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-    <meta name="msvalidate.01" content="9EB593A7C4FF7D76676B80B1A7BC1103" />
-    <meta name="google-site-verification" content="6Lh14xXRTxUVa7RC82lU7I9S4rjY2klE_Jd-6OWL1Ms" />
     <meta
       name="description"
       content="Aspiring Web Developer under the brand name Koda, a 1st year IT Student studied Coding/Programming and an independent Web Developer."
@@ -19,6 +17,7 @@
       property="og:image"
       content="https://koda-ph.vercel.app/favicon.jpg"
     />
+    <meta property="og:site_name" content="Koda"/>
     <meta property="og:url" content="https://koda-ph.vercel.app/" />
 
     <title>Koda - Student | Website - Study</title>
@@ -29,7 +28,7 @@
       rel="stylesheet"
       href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css"
     />
-    <link rel="shortcut icon" href="favicon.jpg" type="image/jpg" />
+    <link rel="shortcut icon" href="favicon.jpg" type="image/jpeg" />
 
     <script>
       (function () {
@@ -44,8 +43,19 @@
           }
         } catch (e) {}
       })();
+
+
+      fetch("/assets/schema.json")
+        .then((res) => res.json())
+        .then((data) => {
+          const script = document.createElement("script");
+          script.type = "application/ld+json";
+          script.textContent = JSON.stringify(data);
+          document.head.appendChild(script);
+        })
+        .catch((err) => console.error("Schema load error:", err));
+
     </script>
-    
 
     <style>
       .home-section .head1 {
