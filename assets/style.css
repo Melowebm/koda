@@ -1,0 +1,1082 @@
+body {
+  margin: 0;
+  padding: 0;
+  padding-top: 60px;
+  background-color: rgb(250, 249, 249);
+  font-family: "Franklin Gothic Medium", "Arial Narrow", Arial, sans-serif;
+}
+body::before {
+  content: "";
+  position: fixed;
+  top: 0;
+  left: 0;
+  width: 100vw;
+  height: 100vh;
+  z-index: -1;
+  pointer-events: none;
+  will-change: transform;
+  transform: translateZ(0);
+  background-image:
+    radial-gradient(
+      circle 450px at 100% 240px,
+      rgba(104, 205, 245, 0.4) 0%,
+      transparent 50%
+    ),
+    radial-gradient(
+      circle 450px at 20% 640px,
+      rgba(104, 205, 245, 0.4) 0%,
+      transparent 50%
+    );
+  background-repeat: no-repeat;
+}
+html {
+  scroll-behavior: smooth;
+}
+
+:root {
+  interpolate-size: allow-keywords;
+}
+
+::selection {
+  color: rgb(0, 0, 0);
+  background-color: rgba(156, 156, 156, 0.2);
+}
+
+/*Dark mode*/
+body.dark-mode {
+  background-color: #0b1120;
+  color: #e2e8f0;
+}
+
+body.dark-mode header {
+  background-color: #0f172a;
+  color: #f8fafc;
+  box-shadow: 0 1px 10px rgba(2, 6, 23, 0.7);
+}
+
+body.dark-mode header .navBar a {
+  color: #e2e8f0;
+}
+
+body.dark-mode header .navBar a:hover {
+  background-color: rgba(148, 163, 184, 0.16);
+}
+
+body.dark-mode .project-card,
+body.dark-mode .my-profile,
+body.dark-mode .background,
+body.dark-mode .contact-card,
+body.dark-mode .section {
+  background-color: #111827;
+  color: #e2e8f0;
+  box-shadow: 0 0 8px rgba(2, 6, 23, 0.65);
+}
+
+body.dark-mode .project-card h3,
+body.dark-mode .project-card p,
+body.dark-mode .my-profile p,
+body.dark-mode .skills-summary,
+body.dark-mode .contact-card,
+body.dark-mode .contact-card .section-details p,
+body.dark-mode .contact-card .section-details span,
+body.dark-mode .contact-card .section-details a {
+  color: #e2e8f0;
+}
+
+body.dark-mode .from i,
+body.dark-mode .status,
+body.dark-mode .hub,
+body.dark-mode .span span,
+body.dark-mode .tech-stack span {
+  background-color: #1e293b;
+  color: #cbd5e1;
+  box-shadow: none;
+}
+
+body.dark-mode .contact-card .message-container {
+  background-color: #1e293b;
+  color: #e2e8f0;
+  box-shadow: none;
+}
+
+body.dark-mode .contact-card input[type="text"],
+body.dark-mode .contact-card input[type="email"],
+body.dark-mode .contact-card textarea {
+  background-color: #0f172a;
+  color: #f8fafc;
+  box-shadow: inset 0 0 0 1px #334155;
+}
+
+body.dark-mode .home-section .head1 b {
+  color: #38bdf8;
+}
+
+body.dark-mode,
+body.dark-mode h1,
+body.dark-mode h2,
+body.dark-mode h3,
+body.dark-mode h4,
+body.dark-mode h5,
+body.dark-mode p,
+body.dark-mode span,
+body.dark-mode label,
+body.dark-mode li,
+body.dark-mode summary,
+body.dark-mode i,
+body.dark-mode a {
+  color: #f8fafc;
+}
+
+/* Subtext / descriptions */
+body.dark-mode .margin2,
+body.dark-mode .about-title p,
+body.dark-mode .contact-title p,
+body.dark-mode .content-title p,
+body.dark-mode .paragraph1,
+body.dark-mode .my-profile p,
+body.dark-mode .status p,
+body.dark-mode .contact-card .section-details p {
+  color: #cbd5e1;
+}
+
+/* Accent colors */
+body.dark-mode .paragraph1 .fa-globe {
+  color: #38bdf8;
+}
+
+body.dark-mode .span span[style*="color: red"] {
+  color: #fca5a5 !important;
+}
+
+/* Ikalawang intro button ("Get in Touch") sa dark mode */
+body.dark-mode .head1 a:nth-of-type(2) button {
+  color: #ffffff;
+  background-color: rgba(255, 255, 255, 0.08);
+  border-color: rgba(255, 255, 255, 0.55);
+}
+
+body.dark-mode .head1 a:nth-of-type(2) button:hover {
+  background-color: rgba(255, 255, 255, 0.18);
+  color: #ffffff;
+}
+
+/* Consistent na kulay ng dark mode toggle button */
+body.dark-mode .theme-toggle {
+  background-color: #1e293b;
+  border-color: #38bdf8;
+  color: #f8fafc;
+}
+
+body.dark-mode .theme-toggle .toggle-text,
+body.dark-mode .theme-toggle i {
+  color: #f8fafc;
+}
+
+body.dark-mode .theme-toggle:hover {
+  background-color: #334155;
+  color: #ffffff;
+}
+
+/* Smooth theme transition */
+body,
+header,
+header .navBar a,
+.project-card,
+.my-profile,
+.background,
+.contact-card,
+.section,
+.introduction,
+.from i,
+.status,
+.hub,
+.span span,
+.tech-stack span,
+.contact-card .message-container,
+.contact-card input[type="text"],
+.contact-card input[type="email"],
+.contact-card textarea,
+.head1 button,
+footer {
+  transition:
+    background-color 0.35s ease,
+    color 0.35s ease,
+    border-color 0.35s ease,
+    box-shadow 0.35s ease;
+}
+
+.my-profile button,
+.contact-card .btn-flex button,
+.theme-toggle,
+.project-card {
+  transition:
+    transform 0.2s ease,
+    background-color 0.35s ease,
+    color 0.35s ease,
+    border-color 0.35s ease,
+    box-shadow 0.35s ease;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  body,
+  header,
+  .theme-toggle,
+  .toggle-track,
+  .toggle-thumb,
+  .project-card {
+    transition: none;
+  }
+}
+
+html.dark-mode,
+html.dark-mode body {
+  background-color: #0b1120;
+  color: #f8fafc;
+}
+
+html.dark-mode header {
+  background-color: #0f172a;
+  color: #f8fafc;
+  box-shadow: 0 1px 10px rgba(2, 6, 23, 0.7);
+}
+
+
+
+
+
+
+
+
+header {
+    position: fixed;
+    top: 0;
+    left: 0;
+    right: 0;
+    box-sizing: border-box;
+    z-index: 1000;
+    width: 100%;
+  }
+
+
+
+
+
+@media (min-width: 748px) {
+  header {
+    position: fixed;
+    top: 0;
+    left: 0;
+    right: 0;
+    box-sizing: border-box;
+    z-index: 1000;
+    width: 100%;
+  }
+}
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+/*Home page*/
+header {
+  display: flex;
+  font-weight: bold;
+  justify-content: space-between;
+  color: rgb(4, 4, 4);
+  background-color: rgb(255, 255, 255);
+  padding: 15px;
+  box-shadow: 0 1px 10px rgb(164, 164, 164);
+}
+
+header .navBar a {
+  font-size: 85%;
+  color: rgb(0, 0, 0);
+  text-decoration: none;
+}
+
+header .navBar a:hover {
+  background-color: rgb(236, 236, 237);
+}
+
+header i {
+  font-size: 15px;
+}
+
+.head1 button {
+  color: rgb(0, 0, 0);
+  background-color: rgb(77, 168, 253);
+  border-radius: 5px;
+  padding: 8px 14px;
+  cursor: pointer;
+  border: none;
+  box-shadow: 0 0 15px skyblue;
+}
+
+.head1 a:nth-of-type(2) button {
+  background-color: transparent;
+  box-shadow: none;
+  border: 1px solid rgb(205, 205, 205);
+}
+
+.head1 button:hover {
+  background-color: rgb(202, 200, 200);
+}
+
+.content-title {
+  margin: 5px;
+}
+
+.content-title p {
+  margin-top: -10px;
+  font-size: 85%;
+  color: rgb(82, 81, 81);
+}
+
+/*Project content*/
+.flex-card {
+  display: flex;
+  justify-content: center;
+  gap: 10px;
+  flex-wrap: wrap;
+}
+
+.project-card {
+  cursor: pointer;
+  will-change: transform;
+  transition:
+    transform 0.25s ease,
+    box-shadow 0.25s ease,
+    background-color 0.25s ease;
+}
+
+.project-card:hover {
+  transform: scale(1.03);
+}
+
+.project-card {
+  width: 300px;
+  border-radius: 10px;
+  background-color: rgb(239, 237, 237);
+  box-shadow: 0 0 5px rgb(181, 180, 180);
+}
+
+.project-card h3,
+p {
+  color: rgb(34, 34, 34);
+  margin: 8px;
+}
+
+.project-card p {
+  font-size: 90%;
+}
+
+.project-card img {
+  border-radius: 10px;
+}
+
+.project-card a {
+  display: flex;
+  text-decoration: none;
+  justify-content: center;
+  text-align: center;
+  padding: 10px;
+}
+
+.project-card button {
+  width: 200px;
+  color: rgb(39, 38, 38);
+  padding: 3px;
+  border-radius: 8px;
+  border: none;
+  background-color: rgb(87, 192, 233);
+  box-shadow: inset 0 0 1px rgb(92, 92, 92);
+}
+
+.span {
+  display: flex;
+  gap: 10px;
+  font-size: 75%;
+  margin: 5px;
+  color: rgb(70, 70, 70);
+}
+
+.span span {
+  font-style: italic;
+  padding: 5px;
+  border-radius: 20px;
+  background-color: rgba(217, 217, 217, 0.9);
+  box-shadow: inset 0 0 1px rgb(143, 142, 142);
+}
+
+.flex-card {
+  margin-bottom: 40px;
+}
+
+/*Skills content*/
+.skills {
+  margin: 5px;
+}
+.section {
+  display: flex;
+  justify-content: space-around;
+  align-items: center;
+  flex-wrap: wrap;
+  margin: 0;
+  padding: 10px;
+  box-shadow: 0 2px 5px rgb(200, 200, 200);
+}
+.skills-summary {
+  width: 300px;
+  border-radius: 5px;
+  color: rgb(0, 0, 0);
+}
+.skills-summary details summary {
+  list-style: none;
+  cursor: pointer;
+  -webkit-tap-highlight-color: transparent;
+  outline: none;
+  user-select: none;
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  font-size: 85%;
+}
+.skills-summary details summary::-webkit-details-marker {
+  display: none;
+}
+.skills-summary details summary::after {
+  content: "+";
+  font-size: 20px;
+  font-weight: bold;
+  line-height: 1;
+  transition: transform 0.25s ease;
+}
+.skills-summary details[open] summary::after {
+  content: "-";
+  transform: rotate(180deg);
+}
+
+.skills-summary details::details-content {
+  block-size: 0;
+  overflow: hidden;
+  opacity: 0;
+  transition:
+    block-size 0.3s ease,
+    opacity 0.3s ease,
+    content-visibility 0.3s allow-discrete;
+}
+
+.skills-summary details[open]::details-content {
+  block-size: auto;
+  opacity: 1;
+}
+
+.skills-summary span {
+  background-color: rgba(124, 124, 124, 0.1);
+  border-radius: 5px;
+  padding: 3px;
+  font-size: 90%;
+  color: rgb(90, 90, 90);
+  font-style: italic;
+  box-shadow: 0 1px 1px rgb(224, 224, 224);
+}
+.skills-summary .spa {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 5px;
+}
+
+.paragraph1 {
+  margin-bottom: 40px;
+  color: rgb(90, 90, 90);
+  align-self: center;
+  font-size: 85%;
+  text-align: center;
+}
+.paragraph1 .fa-globe {
+  margin-top: 40px;
+  color: rgb(0, 0, 191);
+  font-size: 500%;
+}
+
+/*About section*/
+.about-title {
+  margin: 10px;
+}
+.about-title p {
+  margin-top: -10px;
+}
+.my-profile {
+  margin-bottom: 15px;
+  font-size: 85%;
+  text-align: center;
+  padding: 25px;
+  width: 300px;
+  border-radius: 10px;
+  box-shadow: 0 0 4px rgb(178, 178, 178);
+}
+.my-profile p {
+  margin-top: -10px;
+  color: rgb(67, 66, 66);
+}
+.profile-container {
+  display: flex;
+  justify-content: space-around;
+  flex-wrap: wrap;
+}
+
+.my-profile .image {
+  margin: auto;
+  width: 100px;
+  height: 100px;
+  background-color: white;
+  padding: 3px;
+  border-radius: 10px;
+  box-shadow: 0 0 4px rgb(195, 195, 195);
+}
+.my-profile img {
+  border-radius: 10px;
+}
+.from {
+  font-size: 65%;
+  display: flex;
+  justify-content: center;
+  flex-wrap: wrap;
+  gap: 10px;
+}
+.from i {
+  padding: 5px;
+  border-radius: 8px;
+  background-color: rgb(237, 238, 238);
+  box-shadow: 0 0 2px rgb(129, 129, 129);
+}
+.status {
+  width: 89px;
+  border-radius: 10px;
+  box-shadow: 0 0 2px rgb(129, 129, 129);
+  background-color: rgb(237, 238, 238);
+}
+.status h5 {
+  font-size: 105%;
+}
+.status p {
+  margin-top: -20px;
+}
+.my-profile-time {
+  padding-top: 10px;
+  display: flex;
+  justify-content: center;
+  gap: 8px;
+}
+.background {
+  font-size: 85%;
+  width: 350px;
+  border-radius: 10px;
+  padding: 5px;
+  box-shadow: 0 0 5px rgb(129, 129, 129);
+  background-color: rgb(252, 252, 252);
+}
+.hobby {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 10px;
+  padding: 5px;
+}
+.hub {
+  padding: 1px;
+  font-size: 80%;
+  border-radius: 8px;
+  background-color: rgb(237, 238, 238);
+  box-shadow: 0 0 2px rgb(129, 129, 129);
+}
+.my-profile button {
+  display: none;
+  margin: auto;
+  padding: 5px;
+  width: 200px;
+  border-radius: 8px;
+  border: none;
+  background-color: rgb(209, 229, 236);
+  box-shadow: 0 0 1px rgb(180, 180, 180);
+  font-weight: bold;
+  cursor: pointer;
+  transition:
+    transform 0.2s ease,
+    box-shadow 0.2s ease,
+    background-color 0.2s ease;
+}
+.my-profile button:hover {
+  transform: scale(1.1);
+  box-shadow: 0 4px 5px rgba(0, 0, 0, 0.15);
+  background-color: rgb(192, 219, 229);
+}
+.my-profile a {
+  text-decoration: none;
+}
+
+/*Contact section*/
+.contact-title {
+  margin: 10px;
+  padding-bottom: 20px;
+}
+.contact-title p {
+  font-size: 85%;
+  margin-top: -10px;
+}
+
+.contact-card .section-details p,
+span,
+a {
+  text-decoration: none;
+  color: rgb(65, 65, 65);
+  font-size: 85%;
+  padding-bottom: 10px;
+}
+
+.contact-card {
+  color: rgb(65, 65, 65);
+  width: 300px;
+  padding: 20px;
+  background-color: rgba(240, 248, 255, 0.652);
+  box-shadow: 0 0 5px grey;
+  border-radius: 20px;
+}
+.contact-card .message-container {
+  padding: 10px;
+  border-radius: 8px;
+  box-shadow: 0 0 4px rgb(154, 152, 152);
+  background-color: rgb(211, 225, 236);
+}
+.contact-card .btn-flex {
+  display: flex;
+  justify-content: center;
+  gap: 20px;
+}
+.contact-card .btn-flex button {
+  margin-top: 20px;
+  padding: 8px;
+  border-radius: 8px;
+  width: 200px;
+  border: none;
+  font-weight: bold;
+  box-shadow: 0 0 2px rgb(134, 133, 133);
+  color: rgb(67, 67, 67);
+  background-color: rgb(183, 224, 240);
+}
+
+.contact-card input[type="text"],
+input[type="email"],
+textarea {
+  border-radius: 5px;
+  padding: 5px;
+  width: 270px;
+  background-color: rgb(227, 235, 242);
+  box-shadow: 0 0 1px black;
+  border: none;
+}
+.contact-card textarea {
+  padding: 5px;
+}
+
+.contact-card label {
+  display: block;
+  margin-top: 14px;
+  margin-bottom: 4px;
+}
+.contact-card label:first-of-type {
+  padding-top: 6px;
+}
+
+.outerCard {
+  display: flex;
+  justify-content: space-around;
+  flex-wrap: wrap;
+  gap: 10px;
+}
+
+.contact-card .btn-flex button {
+  transition:
+    transform 0.2s ease,
+    box-shadow 0.2s ease,
+    background-color 0.2s ease;
+}
+.contact-card .btn-flex button:hover {
+  transform: scale(1.09);
+  box-shadow: 0 0 4px grey;
+  background-color: rgba(105, 105, 174, 0.519);
+}
+
+@media (min-width: 748px) {
+  header {
+    padding: 15px;
+  }
+  header .navBar a {
+    font-size: 100%;
+    padding: 15px;
+    margin: 10px;
+  }
+  header i {
+    font-size: 20px;
+  }
+  .content-title {
+    margin: 60px;
+  }
+  .content-title h2 {
+    font-size: 250%;
+  }
+  .content-title p {
+    font-size: 120%;
+    margin: 0;
+    margin-top: -15px;
+  }
+  .flex-card {
+    gap: 20px;
+  }
+  .section {
+    margin-left: -70px;
+  }
+  .skills-summary {
+    margin: 50px;
+    width: 450px;
+  }
+  .skills-summary details {
+    margin-top: -40px;
+  }
+  .skills-summary details summary {
+    font-size: 120%;
+  }
+  .skills-summary details span {
+    font-size: 110%;
+  }
+  .skills h1 {
+    font-size: 260%;
+  }
+  .skills p {
+    font-size: 120%;
+  }
+  .skills .margin1,
+  .margin2 {
+    margin: 50px;
+  }
+  .skills .margin2 {
+    margin-top: -25px;
+    width: 450px;
+  }
+  .paragraph1 {
+    font-size: 100%;
+    width: 400px;
+  }
+  .paragraph1 .fa-globe {
+    margin-top: -50px;
+  }
+  .background {
+    font-size: 100%;
+    padding: 10px;
+    width: 600px;
+  }
+  .background b {
+    font-size: 150%;
+  }
+  .about-title {
+    margin-left: 50px;
+  }
+  .my-profile button {
+    display: block;
+  }
+  .outerCard {
+    gap: 0;
+  }
+  .contact-title {
+    margin: 50px;
+  }
+  .contact-title h1 {
+    font-size: 250%;
+  }
+  .contact-title p {
+    font-size: 120%;
+  }
+  .contact-card {
+    font-size: 120%;
+    padding: 40px;
+    width: 40%;
+  }
+  .contact-card textarea {
+    font-size: 100%;
+    width: 100%;
+    height: 90px;
+  }
+  .contact-card input[type="text"],
+  input[type="email"] {
+    padding: 10px;
+    width: 90%;
+  }
+  .project-section .project-card {
+    width: 330px;
+    height: 360px;
+    font-size: 120%;
+  }
+  .project-section .project-card h3 {
+    color: rgb(46, 46, 46);
+  }
+  .project-section .project-card img {
+    width: 330px;
+    height: 200px;
+  }
+  .project-section .project-card span {
+    font-size: 100%;
+  }
+  .about-section .about-title h1 {
+    font-size: 245%;
+  }
+  .about-section .about-title p {
+    font-size: 120%;
+  }
+  .profile-container {
+    font-size: 120%;
+  }
+  .my-profile {
+    width: 400px;
+  }
+  .my-profile h3 {
+    font-size: 150%;
+  }
+  .my-profile .my-profile-time .status {
+    width: 100%;
+  }
+  .about-page .background p,
+  ul {
+    font-size: 90%;
+  }
+  .about-page .background .hub {
+    font-style: italic;
+  }
+  .message-container p {
+    font-size: 90%;
+  }
+}
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+.agent {
+  position: fixed;
+  bottom: 24px;
+  right: 24px;
+  z-index: 1000;
+  display: flex;
+  flex-direction: column;
+  align-items: flex-end;
+  gap: 12px;
+}
+
+.agent #toggle-chat {
+  background-color: #1e293b;
+  border: 1px solid #38bdf8;
+  border-radius: 50%;
+  width: 60px;
+  height: 60px;
+  cursor: pointer;
+  box-shadow: 0 4px 14px rgba(0, 0, 0, 0.45);
+  display: flex;
+  align-items: center;
+  justify-content: center;
+}
+
+.agent .fa-comments {
+  color: #38bdf8;
+  font-size: 24px;
+}
+
+.chat-box {
+  width: 340px;
+  max-width: 92vw;
+  height: 430px;
+  background-color: #0f172a;
+  border: 1px solid #334155;
+  border-radius: 12px;
+  display: flex;
+  flex-direction: column;
+  overflow: hidden;
+  box-shadow: 0 10px 28px rgba(0, 0, 0, 0.55);
+  color: #f8fafc;
+}
+
+.chat-box.hidden {
+  display: none;
+}
+
+.chat-header {
+  background-color: #1e293b;
+  padding: 12px 14px;
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  font-weight: 600;
+  border-bottom: 1px solid #334155;
+}
+
+.chat-header button {
+  background: transparent;
+  border: none;
+  color: #cbd5e1;
+  font-size: 14px;
+  cursor: pointer;
+  margin-left: 8px;
+}
+
+.chat-messages {
+  flex: 1;
+  padding: 12px;
+  overflow-y: auto;
+  display: flex;
+  flex-direction: column;
+  gap: 8px;
+}
+
+.msg {
+  padding: 9px 12px;
+  border-radius: 10px;
+  max-width: 85%;
+  font-size: 14px;
+  line-height: 1.45;
+  white-space: pre-wrap;
+  word-break: break-word;
+}
+
+.msg.user {
+  background-color: #0284c7;
+  color: #ffffff;
+  align-self: flex-end;
+}
+
+.msg.model {
+  background-color: #1e293b;
+  color: #e2e8f0;
+  align-self: flex-start;
+}
+
+.chat-input-area {
+  display: flex;
+  border-top: 1px solid #334155;
+  padding: 8px;
+  background-color: #1e293b;
+  gap: 8px;
+}
+
+.chat-input-area input {
+  flex: 1;
+  background-color: #0f172a;
+  color: #f8fafc;
+  border: 1px solid #334155;
+  border-radius: 6px;
+  padding: 8px 10px;
+  outline: none;
+}
+
+.chat-input-area button {
+  background-color: #0284c7;
+  color: #ffffff;
+  border: none;
+  padding: 0 12px;
+  border-radius: 6px;
+  cursor: pointer;
+}
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+footer {
+  margin-top: 50px;
+  font-size: 95%;
+  color: gainsboro;
+  padding: 5px;
+  background-color: rgb(12, 12, 12);
+}
+footer .footer-links {
+  margin: 15px;
+}
+footer .listLinks .fa-youtube,
+.fa-instagram,
+.fa-facebook,
+.fa-youtube,
+.fa-github {
+  margin-left: 15px;
+}
+footer .footer-links a {
+  color: rgb(170, 169, 169);
+  text-decoration: none;
+}
+footer .flex-footer li {
+  margin-left: -25px;
+}
+footer .flex-footer li a {
+  color: rgb(170, 169, 169);
+  text-decoration: none;
+}
+footer .flex-footer li a:hover,
+footer .footer-links a:hover {
+  background-color: rgba(255, 255, 255, 0.1);
+}
+footer .flex-footer .listLink a {
+  color: rgb(170, 169, 169);
+}
+
+@media (min-width: 748px) {
+  footer .flex-footer {
+    display: flex;
+  }
+  .skill {
+    display: none;
+  }
+  footer .listLinks .fa-youtube,
+  .fa-instagram,
+  .fa-facebook,
+  .fa-youtube,
+  .fa-github {
+    margin-left: 5px;
+  }
+}

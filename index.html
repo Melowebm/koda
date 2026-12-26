@@ -1,0 +1,777 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <meta
+      name="description"
+      content="Aspiring Web Developer under the brand name Koda, a 1st year IT Student studied Coding/Programming and an independent Web Developer."
+    />
+    <meta property="og:title" content="Koda - Studies | Coding | Practice" />
+    <meta
+      property="og:description"
+      content="Aspiring Web Developer under the brand name Koda, a 1st year IT Student studied Coding/Programming and an independent Web Developer."
+    />
+
+    <meta
+      property="og:image"
+      content="https://koda-ph.vercel.app/favicon.jpg"
+    />
+    <meta property="og:url" content="https://koda-ph.vercel.app/" />
+
+    <title>Koda - Student | Website - Study</title>
+    <script src="assets/script.js" defer></script>
+    <link rel="stylesheet" href="assets/style.css" />
+    <link rel="canonical" href="https://koda-ph.vercel.app/" />
+    <link
+      rel="stylesheet"
+      href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css"
+    />
+    <link rel="shortcut icon" href="favicon.jpg" type="image/jpg" />
+
+    <script>
+      (function () {
+        try {
+          const saved = localStorage.getItem("koda-theme");
+          const prefersDark = window.matchMedia(
+            "(prefers-color-scheme: dark)",
+          ).matches;
+          const isDark = saved !== null ? saved === "dark" : prefersDark;
+          if (isDark) {
+            document.documentElement.classList.add("dark-mode");
+          }
+        } catch (e) {}
+      })();
+    </script>
+
+    <style>
+      .home-section .head1 {
+        text-align: center;
+      }
+      .home-section .head1 p {
+        font-size: 85%;
+        margin-top: -15px;
+      }
+      .home-section .head1 b {
+        color: blue;
+      }
+      .tech-stack {
+        margin-top: 10px;
+        font-style: italic;
+        color: rgb(94, 92, 92);
+        display: flex;
+        justify-content: center;
+        gap: 10px;
+      }
+      .tech-stack span {
+        display: inline-block;
+        font-size: 75%;
+        background-color: rgba(209, 209, 209, 0.2);
+        border-radius: 10px;
+        padding: 5px;
+        box-shadow: 0 0 1px rgb(81, 81, 81);
+      }
+
+      .intro {
+        display: flex;
+        justify-content: center;
+        gap: 15px;
+        flex-wrap: wrap;
+      }
+      .introduction {
+        animation: fadeIn 0.9s ease forwards;
+        opacity: 0;
+        font-size: 85%;
+        text-align: center;
+        width: 300px;
+        box-shadow: 0 1px 5px rgb(143, 142, 142);
+        border-radius: 20px;
+      }
+      .introduction p {
+        padding: 10px;
+        font-size: 85%;
+        margin-top: -10px;
+      }
+      .mode button {
+        display: none;
+      }
+      .mode button {
+        border: none;
+        background-color: aliceblue;
+        box-shadow: 0 0 5px skyblue;
+        border-radius: 15px;
+      }
+
+      @media (min-width: 748px) {
+        .home-section .head1 {
+          font-size: 150%;
+        }
+        .home-section .tech-stack span {
+          font-size: 60%;
+        }
+        .introduction {
+          font-size: 100%;
+          width: 450px;
+        }
+        .introduction .animation2,
+        .introduction .animation4,
+        .introduction .animation6 {
+          font-size: 120%;
+        }
+        .introduction .animation1,
+        .introduction .animation3,
+        .introduction .animation5 {
+          font-size: 260%;
+        }
+        .mode button {
+          display: block;
+        }
+      }
+
+      .animation1 {
+        animation: fadeIn 0.8s ease forwards;
+        opacity: 0;
+      }
+      .animation2 {
+        animation: fadeIn 0.8s ease forwards;
+        animation-delay: 0.6s;
+        opacity: 0;
+      }
+      .animation3 {
+        animation: fadeIn 0.8s ease forwards;
+        animation-delay: 0.8s;
+        opacity: 0;
+      }
+      .animation4 {
+        animation: fadeIn 0.8s ease forwards;
+        animation-delay: 0.9s;
+        opacity: 0;
+      }
+      .animation5 {
+        animation: fadeIn 0.8s ease forwards;
+        animation-delay: 1s;
+        opacity: 0;
+      }
+      .animation6 {
+        animation: fadeIn 0.8s ease forwards;
+        animation-delay: 1.1s;
+        opacity: 0;
+      }
+
+      @keyframes fadeIn {
+        from {
+          opacity: 0;
+          transform: translateY(70px);
+        }
+        to {
+          opacity: 1;
+          transform: translateY(0);
+        }
+      }
+    </style>
+  </head>
+  <body>
+    <header>
+      <i class="fa-solid fa-code"> Koda</i>
+
+      <nav class="navBar">
+        <a href="#Home">Home</a>
+        <a href="#Project">Project</a>
+        <a href="#Skills">Skills</a>
+        <a href="#About">About</a>
+        <a href="#Contact">Contact</a>
+      </nav>
+
+      <div class="mode">
+        <button
+          type="button"
+          class="theme-toggle"
+          id="themeToggle"
+          aria-pressed="false"
+          aria-label="Toggle dark mode"
+        >
+          <span class="toggle-track">
+            <span class="toggle-thumb">
+              <i class="fa-solid fa-sun" aria-hidden="true"></i>
+            </span>
+          </span>
+          <span class="toggle-text">Dark Mode</span>
+        </button>
+      </div>
+    </header>
+
+    <!--Home page-->
+    <section id="Home" class="home-section">
+      <!--Heading title-->
+      <div class="head1">
+        <h1 class="text1">HI, IT'S KO<b>DA</b></h1>
+        <p>
+          1st-year BSIT student & developer crafting responsive websites and UI
+          experiments.
+        </p>
+
+        <!--Intro buttons-->
+        <a href="#"><button onclick="myFunction()">Explore Projects</button></a>
+        <a href="#"><button onclick="myFunction()">Get in Touch</button></a>
+
+        <!--Technology-->
+        <div class="tech-stack">
+          <span>HTML5 &bull; CSS3 &bull; JS </span>
+          <span>PHP & APIs</span>
+          <span>Portfolio</span>
+        </div>
+      </div>
+      <hr />
+
+      <!--Home content-->
+      <div class="intro">
+        <div class="introduction">
+          <h1 class="animation1">Hello World</h1>
+          <p class="animation2">
+            Welcome to my World! This website is my Environmental Studies
+            portfolio. as 1st year IT Student focusing to Web. Development!
+          </p>
+        </div>
+
+        <div class="introduction">
+          <h1 class="animation3">Timeline</h1>
+          <p class="animation4">
+            I Graduated with a background in ABM and TVL Aquaculture before
+            discovering my passion for programming.
+          </p>
+        </div>
+
+        <div class="introduction">
+          <h1 class="animation5">About Me</h1>
+          <p class="animation6">
+            I am a first year IT student dreaming of becoming a web developer. I
+            started learning this year, focusing on static website development
+            as I work toward full stack development.
+          </p>
+        </div>
+      </div>
+    </section>
+
+    <!--Project section-->
+    <section id="Project" class="project-section">
+      <!--Project content-->
+      <div class="content">
+        <div class="content-title">
+          <h2 class="animation1">FEATURED PROJECTS</h2>
+          <p class="animation2">
+            A curated mix of practical web applications, responsive layouts, and
+            practice experiments from my ongoing web development journey.
+          </p>
+        </div>
+
+        <div class="flex-card">
+          <div class="project-card">
+            <img
+              src="image/taskme.webp"
+              alt="koda - taskme mini web project"
+              height="160"
+              width="300"
+            />
+            <h3>TaskMe - To-Do Web App</h3>
+            <p>
+              A responsive daily task manager built with HTML, CSS and vanilla
+              JavaScript.
+            </p>
+
+            <div class="span">
+              <span>HTML5</span>
+              <span>CSS3</span>
+              <span>JavaScript</span>
+              <span>Local Storage</span>
+            </div>
+
+            <a href="#">
+              <button onclick="myFunction()">Visit</button>
+            </a>
+          </div>
+
+          <div class="project-card">
+            <img
+              src="image/weathernow.webp"
+              alt="koda - weather app mini web project"
+              height="160"
+              width="300"
+            />
+            <h3>WeatherNow - Weather App</h3>
+            <p>
+              Real-time weather application utilizing a public OpenWeather API.
+            </p>
+
+            <div class="span">
+              <span>HTML5</span>
+              <span>CSS3</span>
+              <span>JavaScript</span>
+              <span>Fetch API</span>
+            </div>
+
+            <a href="pages/weathernow.html" target="_blank" rel="noopener">
+              <button type="button">Visit</button>
+            </a>
+          </div>
+
+          <div class="project-card">
+            <img
+              src="image/koda.webp"
+              alt="Koda - Personal web projects"
+              height="160"
+              width="300"
+            />
+            <h3>Koda Personal Website</h3>
+            <p>
+              My personal developer space showcasing coursework, skills, and
+              coding practice.
+            </p>
+
+            <div class="span">
+              <span>HTML5</span>
+              <span>CSS3</span>
+              <span>JavaScript</span>
+              <span style="color: red">Prioritized</span>
+            </div>
+
+            <a href="https://koda-ph.vercel.app/">
+              <button onclick="myFunction()">Visit</button>
+            </a>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!--Skills section-->
+    <section id="Skills" class="skills">
+      <!--Skills content-->
+      <h1 class="margin1">Skills</h1>
+      <p class="margin2">
+        Core technologies and workflow tools I actively learn, practice, and use
+        as I build responsive websites and personal experiments.
+      </p>
+
+      <div class="section">
+        <!--Container summary-->
+        <div class="group">
+          <div class="skills-summary">
+            <details>
+              <summary>&bull; Web development</summary>
+              <p style="font-size: 85%" class="spa">
+                <span>HTML,</span>
+                <span>CSS,</span>
+                <span>JavaScript,</span>
+                <span>API</span>
+              </p>
+            </details>
+            <hr />
+          </div>
+
+          <div class="skills-summary">
+            <details>
+              <summary>&bull; Front-End & UI</summary>
+              <p style="font-size: 85%" class="spa">
+                <span>HTML5,</span>
+                <span>CSS3,</span>
+                <span>FlexBox,</span>
+                <span>Responsive Design,</span>
+                <span>Media Queries</span>
+              </p>
+            </details>
+            <hr />
+          </div>
+
+          <div class="skills-summary">
+            <details>
+              <summary>&bull; Tools & Deployment</summary>
+              <p style="font-size: 85%" class="spa">
+                <span>Visual Studio Code,</span>
+                <span>Github,</span>
+                <span>InfinityFree,</span>
+                <span>Browser DevTools,</span>
+                <span>XAMPP,</span>
+                <span>Google Search Console</span>
+              </p>
+            </details>
+            <hr />
+          </div>
+
+          <div class="skills-summary">
+            <details>
+              <summary>
+                &bull; Programming & Back-End (Currently Learning)
+              </summary>
+              <p style="font-size: 85%" class="spa">
+                <span>PHP</span>
+                <span>JavaScript</span>
+                <span>VB.NET</span>
+                <span>React</span>
+              </p>
+            </details>
+            <hr />
+          </div>
+        </div>
+
+        <!--Container-->
+        <div class="paragraph1">
+          <i class="fa-solid fa-globe"></i>
+          <br />
+          <br />
+
+          <i
+            >Currently strengthening JavaScript fundamentals, responsive
+            layouts, and 2nd semester coursework.</i
+          >
+        </div>
+      </div>
+    </section>
+
+    <!--About section-->
+    <section id="About" class="about-section">
+      <div class="about-title">
+        <h1>About Me</h1>
+        <p>
+          My journey, education, and what drives me as an aspiring web
+          developer.
+        </p>
+      </div>
+      <br />
+      <br />
+
+      <!--About content-->
+      <div class="profile-container">
+        <div class="my-profile">
+          <div class="image">
+            <img
+              src="image/janvier.webp"
+              alt="Koda - developer"
+              width="100"
+              height="100"
+            />
+          </div>
+
+          <h3>Janvier</h3>
+          <p>1st-year BSIT Student & Aspiring Web Developer</p>
+
+          <div class="from">
+            <i class="fa-solid fa-map-pin"> Labason, PH</i>
+            <i class="fa-solid fa-graduation-cap"> BS Information Technology</i>
+            <i class="fa-solid fa-laptop"> Core Focus: Web Dev</i>
+          </div>
+
+          <div class="my-profile-time">
+            <div class="status">
+              <h5>1st<br />Year</h5>
+              <p>College-level</p>
+            </div>
+
+            <div class="status">
+              <h5>3+<br />Projects</h5>
+              <p>Built & Practicing</p>
+            </div>
+
+            <div class="status">
+              <h5>24/7<br />Learning</h5>
+              <p>Coding Journey</p>
+            </div>
+          </div>
+          <br />
+          <br />
+
+          <a href="#">
+            <button type="button">Visit</button>
+          </a>
+        </div>
+        <div class="about-page">
+          <div class="background">
+            <i class="fa-solid fa-rocket"></i> <b>The Story</b>
+            <p>
+              I started with curiosity about how the web works. Transitioning
+              from high school to BSIT, I fell in love with creating responsive
+              interfaces and writing interactive code. I'm currently learning
+              and refining my skills day by day.
+            </p>
+          </div>
+          <br />
+
+          <div class="background">
+            <i class="fa-solid fa-graduation-cap"></i>
+            <b>Education & Coursework</b>
+            <p>BS Information Technology — 1st Year Student</p>
+            <ul>
+              <li>Fundamentals Programming & Logic (VB.NET & JavaScript)</li>
+              <li>Responsive Web Design & Semantic Markup (HTML, CSS3)</li>
+              <li>Database & Server Basics (MySQL, XAMPP, PHP)</li>
+            </ul>
+          </div>
+          <br />
+
+          <div class="background">
+            <i class="fa-solid fa-coffee"></i>
+            <b>Interests & What I Do When Not Coding</b>
+            <br />
+            <br />
+            <div class="hobby">
+              <div class="hub">
+                <p>UI/UX</p>
+              </div>
+
+              <div class="hub">
+                <p>Tech Communities</p>
+              </div>
+
+              <div class="hub">
+                <p>Problem Solving</p>
+              </div>
+
+              <div class="hub">
+                <p>Open Source Experiments</p>
+              </div>
+
+              <div class="hub">
+                <p>Exploring New Frameworks</p>
+              </div>
+            </div>
+          </div>
+          <br />
+        </div>
+      </div>
+    </section>
+
+    <!--Contact section-->
+    <section id="Contact" class="contact-section">
+      <div class="contact-title">
+        <h1>Contact</h1>
+        <p>
+          Have a project idea, question, or want to collaborate? Feel free to
+          reach out!
+        </p>
+      </div>
+
+      <div class="outerCard">
+        <div class="contact-card">
+          <i class="fa-solid fa-comments"></i><b> Get in Touch</b>
+
+          <div class="section-details">
+            <p>
+              I'm always open to discussing new projects, learning
+              opportunities, or collaboration in web development.
+            </p>
+          </div>
+
+          <i class="fa-solid fa-envelope"></i>
+          <span> Email:</span>
+          <br />
+          <a
+            href="mailto:dvkdevteam@gmail.com?subject=Portfolio%20Inquiry&body=Hi%20Janvier%2C%20I%20would%20like%20to%20connect."
+          >
+            dvkdevteam@gmail.com
+          </a>
+          <br />
+          <br />
+
+          <i class="fa-solid fa-map-pin"></i>
+          <span> Location:</span>
+          <br />
+          <span>Labason, Zamboanga Del Norte, PH</span>
+          <br />
+          <br />
+
+          <i class="fa-solid fa-clock"></i>
+          <span>Availability:</span>
+          <br />
+          <span>Open for student projects & collaborations</span>
+
+          <h4>Social Media</h4>
+          <div class="listLinks">
+            <a href="https://github.com/Melowebm" target="_blank" rel="noopener"
+              ><i class="fa-brands fa-github"></i
+            ></a>
+            <a
+              href="https://www.youtube.com/@dvkdev-j8"
+              target="_blank"
+              rel="noopener"
+              ><i class="fa-brands fa-youtube"></i
+            ></a>
+            <a
+              href="https://www.instagram.com/dvkdevloper/"
+              target="_blank"
+              rel="noopener"
+              ><i class="fa-brands fa-instagram"></i
+            ></a>
+            <a
+              href="https://www.facebook.com/melodevv/"
+              target="_blank"
+              rel="noopener"
+              ><i class="fa-brands fa-facebook"></i
+            ></a>
+          </div>
+          <br />
+
+          <div class="message-container">
+            <strong>Quick Note</strong>
+            <p>⚡ Usually replies within 24 hours</p>
+          </div>
+        </div>
+
+        <div class="contact-card">
+          <i class="fa-solid fa-pencil"></i><b> Send a Message</b>
+
+          <form action="https://api.web3forms.com/submit" method="POST">
+            <input
+              type="hidden"
+              name="access_key"
+              value="9b732cbc-d28d-4795-a4f3-a59d992d2cf8"
+            />
+            <label for="name">Full Name</label><br />
+            <input
+              type="text"
+              id="name"
+              name="name"
+              placeholder="Name"
+              required
+            /><br />
+
+            <label for="email">Email Address</label><br />
+            <input
+              type="email"
+              id="email"
+              name="email"
+              placeholder="dvkdevteam@gmail.com"
+              required
+            /><br />
+
+            <label for="subject">Subject</label><br />
+            <input
+              type="text"
+              id="subject"
+              name="subject"
+              placeholder="What's this about?"
+              required
+            /><br />
+
+            <label for="message">Message</label><br />
+            <textarea
+              name="message"
+              id="message"
+              placeholder="Write your message..."
+              required
+            ></textarea>
+
+            <div class="btn-flex">
+              <button type="submit">Send</button><br />
+              <button type="reset">Reset</button><br />
+            </div>
+          </form>
+        </div>
+      </div>
+    </section>
+
+    <!--AI agent-->
+    <div class="agent">
+      <div id="koda-chat-box" class="chat-box hidden">
+        <div class="chat-header">
+          <span><i class="fa-solid fa-robot"></i> Koda AI</span>
+          <div>
+            <button type="button" id="clear-chat" title="New chat">
+              Clear
+            </button>
+            <button type="button" id="close-chat" title="Close">&times;</button>
+          </div>
+        </div>
+        <div id="chat-messages" class="chat-messages"></div>
+        <form id="chat-form" class="chat-input-area">
+          <input
+            type="text"
+            id="chat-input"
+            placeholder="Ask Koda AI..."
+            required
+            autocomplete="off"
+          />
+          <button type="submit" aria-label="Send">
+            <i class="fa-solid fa-paper-plane"></i>
+          </button>
+        </form>
+      </div>
+
+      <button type="button" id="toggle-chat" aria-label="Open AI Chat">
+        <i class="fa-solid fa-comments"></i>
+      </button>
+    </div>
+
+    <footer>
+      <p style="color: rgb(172, 171, 171)">&copy; Koda all rights reserved.</p>
+      <div class="flex-footer">
+        <div class="footer-links">
+          <a href="pages/privacy.html">Privacy Policy</a>
+          <br />
+          <a href="pages/terms.html">Terms & Conditions</a>
+        </div>
+        <p class="skill" style="color: rgb(172, 171, 171); font-weight: bold" ;>
+          Tech Stack
+        </p>
+        <ul type="none">
+          <li>
+            <a
+              href="https://www.w3schools.com/html/"
+              target="_blank"
+              rel="noopener"
+              >HTML</a
+            >
+          </li>
+          <li>
+            <a
+              href="https://www.w3schools.com/css/default.asp"
+              target="_blank"
+              rel="noopener"
+              >CSS</a
+            >
+          </li>
+          <li>
+            <a
+              href="https://www.w3schools.com/js/default.asp"
+              target="_blank"
+              rel="noopener"
+              >JavaScript</a
+            >
+          </li>
+          <li>
+            <a
+              href="https://www.w3schools.com/php/default.asp"
+              target="_blank"
+              rel="noopener"
+              >PHP</a
+            >
+          </li>
+        </ul>
+
+        <p class="skills" style="color: rgb(172, 171, 171); font-weight: bold">
+          Social Media
+        </p>
+        <div class="listLink">
+          <a href="https://github.com/Melowebm" target="_blank" rel="noopener"
+            ><i class="fa-brands fa-github"></i
+          ></a>
+          <a
+            href="https://www.youtube.com/@dvkdev-j8"
+            target="_blank"
+            rel="noopener"
+            ><i class="fa-brands fa-youtube"></i
+          ></a>
+          <a
+            href="https://www.instagram.com/dvkdevloper/"
+            target="_blank"
+            rel="noopener"
+            ><i class="fa-brands fa-instagram"></i
+          ></a>
+          <a
+            href="https://www.facebook.com/melodevv/"
+            target="_blank"
+            rel="noopener"
+            ><i class="fa-brands fa-facebook"></i
+          ></a>
+        </div>
+      </div>
+    </footer>
+  </body>
+</html>
