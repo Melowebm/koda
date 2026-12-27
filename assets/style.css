@@ -43,136 +43,147 @@ html {
 }
 
 /*Dark mode*/
-body.dark-mode {
-  background-color: #0b1120;
-  color: #e2e8f0;
+html.preload-theme,
+html.preload-theme *,
+html.preload-theme *::before,
+html.preload-theme *::after {
+  transition: none !important;
 }
 
-body.dark-mode header {
+html.dark-mode {
+  color-scheme: dark;
+}
+
+html.dark-mode,
+html.dark-mode body {
+  background-color: #0b1120;
+  color: #f8fafc;
+}
+
+html.dark-mode header {
   background-color: #0f172a;
   color: #f8fafc;
   box-shadow: 0 1px 10px rgba(2, 6, 23, 0.7);
 }
 
-body.dark-mode header .navBar a {
+html.dark-mode header .navBar a {
   color: #e2e8f0;
 }
 
-body.dark-mode header .navBar a:hover {
+html.dark-mode header .navBar a:hover {
   background-color: rgba(148, 163, 184, 0.16);
 }
 
-body.dark-mode .project-card,
-body.dark-mode .my-profile,
-body.dark-mode .background,
-body.dark-mode .contact-card,
-body.dark-mode .section {
+html.dark-mode .project-card,
+html.dark-mode .my-profile,
+html.dark-mode .background,
+html.dark-mode .contact-card,
+html.dark-mode .section {
   background-color: #111827;
   color: #e2e8f0;
   box-shadow: 0 0 8px rgba(2, 6, 23, 0.65);
 }
 
-body.dark-mode .project-card h3,
-body.dark-mode .project-card p,
-body.dark-mode .my-profile p,
-body.dark-mode .skills-summary,
-body.dark-mode .contact-card,
-body.dark-mode .contact-card .section-details p,
-body.dark-mode .contact-card .section-details span,
-body.dark-mode .contact-card .section-details a {
+html.dark-mode .project-card h3,
+html.dark-mode .project-card p,
+html.dark-mode .my-profile p,
+html.dark-mode .skills-summary,
+html.dark-mode .contact-card,
+html.dark-mode .contact-card .section-details p,
+html.dark-mode .contact-card .section-details span,
+html.dark-mode .contact-card .section-details a {
   color: #e2e8f0;
 }
 
-body.dark-mode .from i,
-body.dark-mode .status,
-body.dark-mode .hub,
-body.dark-mode .span span,
-body.dark-mode .tech-stack span {
+html.dark-mode .from i,
+html.dark-mode .status,
+html.dark-mode .hub,
+html.dark-mode .span span,
+html.dark-mode .tech-stack span {
   background-color: #1e293b;
   color: #cbd5e1;
   box-shadow: none;
 }
 
-body.dark-mode .contact-card .message-container {
+html.dark-mode .contact-card .message-container {
   background-color: #1e293b;
   color: #e2e8f0;
   box-shadow: none;
 }
 
-body.dark-mode .contact-card input[type="text"],
-body.dark-mode .contact-card input[type="email"],
-body.dark-mode .contact-card textarea {
+html.dark-mode .contact-card input[type="text"],
+html.dark-mode .contact-card input[type="email"],
+html.dark-mode .contact-card textarea {
   background-color: #0f172a;
   color: #f8fafc;
   box-shadow: inset 0 0 0 1px #334155;
 }
 
-body.dark-mode .home-section .head1 b {
+html.dark-mode .home-section .head1 b {
   color: #38bdf8;
 }
 
-body.dark-mode,
-body.dark-mode h1,
-body.dark-mode h2,
-body.dark-mode h3,
-body.dark-mode h4,
-body.dark-mode h5,
-body.dark-mode p,
-body.dark-mode span,
-body.dark-mode label,
-body.dark-mode li,
-body.dark-mode summary,
-body.dark-mode i,
-body.dark-mode a {
+html.dark-mode h1,
+html.dark-mode h2,
+html.dark-mode h3,
+html.dark-mode h4,
+html.dark-mode h5,
+html.dark-mode p,
+html.dark-mode span,
+html.dark-mode label,
+html.dark-mode li,
+html.dark-mode summary,
+html.dark-mode i,
+html.dark-mode a {
   color: #f8fafc;
 }
 
 /* Subtext / descriptions */
-body.dark-mode .margin2,
-body.dark-mode .about-title p,
-body.dark-mode .contact-title p,
-body.dark-mode .content-title p,
-body.dark-mode .paragraph1,
-body.dark-mode .my-profile p,
-body.dark-mode .status p,
-body.dark-mode .contact-card .section-details p {
+html.dark-mode .margin2,
+html.dark-mode .about-title p,
+html.dark-mode .contact-title p,
+html.dark-mode .content-title p,
+html.dark-mode .paragraph1,
+html.dark-mode .my-profile p,
+html.dark-mode .status p,
+html.dark-mode .contact-card .section-details p {
   color: #cbd5e1;
 }
 
 /* Accent colors */
-body.dark-mode .paragraph1 .fa-globe {
+html.dark-mode .paragraph1 .fa-globe {
   color: #38bdf8;
 }
 
-body.dark-mode .span span[style*="color: red"] {
+html.dark-mode .span span[style*="color: red"] {
   color: #fca5a5 !important;
 }
 
 /* Ikalawang intro button ("Get in Touch") sa dark mode */
-body.dark-mode .head1 a:nth-of-type(2) button {
+html.dark-mode .head1 a:nth-of-type(2) button {
   color: #ffffff;
   background-color: rgba(255, 255, 255, 0.08);
   border-color: rgba(255, 255, 255, 0.55);
 }
 
-body.dark-mode .head1 a:nth-of-type(2) button:hover {
+html.dark-mode .head1 a:nth-of-type(2) button:hover {
   background-color: rgba(255, 255, 255, 0.18);
   color: #ffffff;
 }
 
 /* Consistent na kulay ng dark mode toggle button */
-body.dark-mode .theme-toggle {
+html.dark-mode .theme-toggle {
   background-color: #1e293b;
   border-color: #38bdf8;
   color: #f8fafc;
 }
 
-body.dark-mode .theme-toggle .toggle-text,
-body.dark-mode .theme-toggle i {
+html.dark-mode .theme-toggle text,
+html.dark-mode .theme-toggle i {
   color: #f8fafc;
 }
 
-body.dark-mode .theme-toggle:hover {
+html.dark-mode .theme-toggle:hover {
   background-color: #334155;
   color: #ffffff;
 }
@@ -228,17 +239,137 @@ footer {
   }
 }
 
-html.dark-mode,
-html.dark-mode body {
-  background-color: #0b1120;
-  color: #f8fafc;
+
+
+
+/* Desktop: nakatago ang hamburger button, normal pa rin ang .navBar */
+.menu-toggle {
+  display: none;
+  background: transparent;
+  border: none;
+  font-size: 1.4rem;
+  color: inherit;
+  cursor: pointer;
+  padding: 6px 10px;
+  border-radius: 8px;
 }
 
-html.dark-mode header {
-  background-color: #0f172a;
-  color: #f8fafc;
-  box-shadow: 0 1px 10px rgba(2, 6, 23, 0.7);
+/* Mobile lang (mas maliit sa 748px) */
+@media (max-width: 747px) {
+  .menu-toggle {
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    margin-left: auto;
+  }
+
+  header .navBar {
+    display: none;
+    position: absolute;
+    top: 100%;
+    left: auto;
+    right: 0;
+    width: 50%;
+    
+    box-sizing: border-box;
+    flex-direction: column;
+    align-items: stretch;
+    gap: 6px;
+    padding: 12px 20px 18px;
+    background-color: #ffffff;
+    box-shadow: 0 8px 18px rgba(15, 23, 42, 0.14);
+    z-index: 999;
+  }
+
+  header .navBar.open {
+    display: flex;
+  }
+
+  header .navBar a {
+    display: block;
+    padding: 10px 12px;
+    border-radius: 8px;
+    text-align: left;
+  }
+
+  /* Kulay lang ng hamburger icon at dropdown kapag naka-dark mode */
+  html.dark-mode .menu-toggle {
+    color: #f8fafc;
+  }
+
+  html.dark-mode header .navBar {
+    background-color: #0f172ac2;
+    backdrop-filter: blur(10px);
+    box-shadow: 0 8px 20px rgba(2, 6, 23, 0.75);
+  }
 }
+
+
+
+
+
+
+
+
+/* Gawing pantay at centered ang theme toggle icon button */
+.mode .theme-toggle {
+  box-sizing: border-box;
+  width: 40px;
+  height: 40px;
+  padding: 0;
+  gap: 0;
+  border-radius: 50%;
+  align-items: center;
+  justify-content: center;
+}
+
+@media (min-width: 748px) {
+  .mode .theme-toggle {
+    display: inline-flex;
+  }
+}
+
+.mode .theme-toggle .toggle-track {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  width: 100%;
+  height: 100%;
+  margin: 0;
+  padding: 0;
+  background: transparent;
+  border: none;
+  border-radius: 50%;
+}
+
+.mode .theme-toggle .toggle-thumb {
+  position: static;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  width: 100%;
+  height: 100%;
+  margin: 0;
+  padding: 0;
+  transform: none !important;
+  background: transparent;
+  box-shadow: none;
+}
+
+.mode .theme-toggle i {
+  display: block;
+  margin: 0;
+  padding: 0;
+  line-height: 1;
+  text-align: center;
+  transform: none;
+  font-size: 0.90rem;
+}
+
+
+
+
+
 
 
 
@@ -425,6 +556,14 @@ p {
 .skills {
   margin: 5px;
 }
+
+
+.skills h2 {
+  font-size: 1.70rem;
+}
+
+
+
 .section {
   display: flex;
   justify-content: space-around;
@@ -515,6 +654,13 @@ p {
 .about-title p {
   margin-top: -10px;
 }
+
+.about-title h2 {
+  font-size: 1.70rem;
+}
+
+
+
 .my-profile {
   margin-bottom: 15px;
   font-size: 85%;
@@ -565,7 +711,7 @@ p {
   box-shadow: 0 0 2px rgb(129, 129, 129);
   background-color: rgb(237, 238, 238);
 }
-.status h5 {
+.status h4 {
   font-size: 105%;
 }
 .status p {
@@ -798,7 +944,7 @@ textarea {
   .contact-title {
     margin: 50px;
   }
-  .contact-title h1 {
+  .contact-title h2 {
     font-size: 250%;
   }
   .contact-title p {
@@ -861,6 +1007,10 @@ textarea {
   }
   .message-container p {
     font-size: 90%;
+  }
+  .about-title h2, 
+  .skills h2 {
+    font-size: 2.60rem;
   }
 }
 
