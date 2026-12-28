@@ -438,7 +438,9 @@ header .code span {
   font-weight: 900;
   font-family: "Franklin Gothic Medium", "Arial Narrow", Arial, sans-serif;
 }
-
+header .navBar, .mode {
+  margin-right: 20px;
+}
 
 
 
