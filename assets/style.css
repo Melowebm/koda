@@ -605,6 +605,7 @@ p {
 }
 
 .skills .section {
+  width: 350px;
   border-radius: 15px;
   box-shadow: 0 0 10px skyblue;
 }
@@ -715,7 +716,7 @@ p {
   font-size: 85%;
   text-align: center;
   padding: 25px;
-  width: 360px;
+  width: 340px;
   border-radius: 10px;
   box-shadow: 0 0 4px rgb(178, 178, 178);
 }
@@ -840,7 +841,7 @@ a {
 
 .contact-card {
   color: rgb(65, 65, 65);
-  width: 360px;
+  width: 350px;
   padding: 20px;
   background-color: rgba(240, 248, 255, 0.652);
   box-shadow: 0 0 5px grey;
