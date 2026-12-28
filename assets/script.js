@@ -389,3 +389,97 @@ if (document.readyState === "loading") {
       if (window.innerWidth >= 748) setMenuOpen(false);
     });
   }
+
+
+  // ===== FADE-UP ON SCROLL (NORMAL SCROLL, NO WHEEL HIJACK) =====
+function initScrollFadeUp() {
+  const prefersReducedMotion = window.matchMedia?.(
+    "(prefers-reduced-motion: reduce)",
+  ).matches;
+
+  if (prefersReducedMotion || !("IntersectionObserver" in window)) return;
+
+  const revealTargets = Array.from(
+    document.querySelectorAll(
+      "#Project .content-title h2, #Project .content-title p, #Project .project-card, #Skills .margin1, #Skills .margin2, #Skills .skills-summary, #Skills .paragraph1, #About .about-title h2, #About .about-title p, #About .my-profile, #About .background, #Contact .contact-title h2, #Contact .contact-title p, #Contact .contact-card",
+    ),
+  );
+
+  // Ligtas sa weathernow.html, privacy.html, at terms.html (walang gagawin kung walang match)
+  if (!revealTargets.length) return;
+
+  const staggerGroups = [
+    "#Project .content-title > *",
+    "#Project .project-card",
+    "#Skills .margin1, #Skills .margin2",
+    "#Skills .skills-summary",
+    "#About .about-title > *",
+    "#About .background",
+    "#Contact .contact-title > *",
+    "#Contact .contact-card",
+  ];
+
+  staggerGroups.forEach((selector) => {
+    document.querySelectorAll(selector).forEach((el, index) => {
+      el.style.setProperty("--delay", `${index * 0.1}s`);
+    });
+  });
+
+  revealTargets.forEach((el) => el.classList.add("reveal-up"));
+
+  const revealObserver = new IntersectionObserver(
+    (entries) => {
+      entries.forEach((entry) => {
+        if (entry.isIntersecting) {
+          entry.target.classList.add("is-visible");
+        } else if (entry.boundingClientRect.top > 0) {
+          // I-reset lang kapag nasa ibaba na ng screen para umulit pag-scroll ulit pababa
+          entry.target.classList.remove("is-visible");
+        }
+      });
+    },
+    {
+      threshold: 0.01,
+      rootMargin: "0px 0px 0px 0px",
+    },
+  );
+
+  revealTargets.forEach((el) => revealObserver.observe(el));
+
+  // Siguraduhing litaw ang pinakababang elements kapag umabot na sa dulo ng page
+  window.addEventListener(
+    "scroll",
+    () => {
+      if (
+        window.innerHeight + window.scrollY >=
+        document.documentElement.scrollHeight - 20
+      ) {
+        revealTargets.forEach((el) => {
+          if (el.getBoundingClientRect().top < window.innerHeight) {
+            el.classList.add("is-visible");
+          }
+        });
+      }
+    },
+    { passive: true },
+  );
+}
+
+if (document.readyState === "loading") {
+  document.addEventListener("DOMContentLoaded", initScrollFadeUp);
+} else {
+  initScrollFadeUp();
+}
+
+
+
+
+
+
+
+
+
+
+
+
+

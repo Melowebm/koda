@@ -29,6 +29,34 @@ body::before {
     );
   background-repeat: no-repeat;
 }
+
+@media (min-width: 748px) {
+  body::before {
+    content: "";
+    position: fixed;
+    top: 0;
+    left: 0;
+    width: 100vw;
+    height: 100vh;
+    z-index: -1;
+    pointer-events: none;
+    will-change: transform;
+    transform: translateZ(0);
+    background-image:
+      radial-gradient(
+        circle 1000px at 100% 900px,
+        rgba(104, 205, 245, 0.4) 0%,
+        transparent 50%
+      ),
+      radial-gradient(
+        circle 1300px at -20% 40px,
+        rgba(104, 205, 245, 0.4) 0%,
+        transparent 50%
+      );
+    background-repeat: no-repeat;
+  }
+}
+
 html {
   scroll-behavior: smooth;
 }
@@ -54,9 +82,13 @@ html.dark-mode {
   color-scheme: dark;
 }
 
-html.dark-mode,
-html.dark-mode body {
+html.dark-mode {
   background-color: #0b1120;
+  color: #f8fafc;
+}
+
+html.dark-mode body {
+  background-color: transparent;
   color: #f8fafc;
 }
 
@@ -72,6 +104,10 @@ html.dark-mode header .navBar a {
 
 html.dark-mode header .navBar a:hover {
   background-color: rgba(148, 163, 184, 0.16);
+}
+
+html.dark-mode .my-profile button {
+  color: black;
 }
 
 html.dark-mode .project-card,
@@ -239,9 +275,6 @@ footer {
   }
 }
 
-
-
-
 /* Desktop: nakatago ang hamburger button, normal pa rin ang .navBar */
 .menu-toggle {
   display: none;
@@ -270,7 +303,7 @@ footer {
     left: auto;
     right: 0;
     width: 50%;
-    
+
     box-sizing: border-box;
     flex-direction: column;
     align-items: stretch;
@@ -303,13 +336,6 @@ footer {
     box-shadow: 0 8px 20px rgba(2, 6, 23, 0.75);
   }
 }
-
-
-
-
-
-
-
 
 /* Gawing pantay at centered ang theme toggle icon button */
 .mode .theme-toggle {
@@ -363,34 +389,18 @@ footer {
   line-height: 1;
   text-align: center;
   transform: none;
-  font-size: 0.90rem;
+  font-size: 0.9rem;
 }
 
-
-
-
-
-
-
-
-
-
-
-
-
 header {
-    position: fixed;
-    top: 0;
-    left: 0;
-    right: 0;
-    box-sizing: border-box;
-    z-index: 1000;
-    width: 100%;
-  }
-
-
-
-
+  position: fixed;
+  top: 0;
+  left: 0;
+  right: 0;
+  box-sizing: border-box;
+  z-index: 1000;
+  width: 100%;
+}
 
 @media (min-width: 748px) {
   header {
@@ -404,29 +414,34 @@ header {
   }
 }
 
-
-
-
-
-
-
-
-
-
-
-
-
-
 /*Home page*/
 header {
   display: flex;
   font-weight: bold;
   justify-content: space-between;
   color: rgb(4, 4, 4);
+  padding: 5px;
   background-color: rgb(255, 255, 255);
-  padding: 15px;
   box-shadow: 0 1px 10px rgb(164, 164, 164);
 }
+header .code {
+  display: flex;
+  align-items: center;
+  margin-left: 7px;
+  gap: 6px;
+}
+header .code .fa-code {
+  font-size: 150%;
+}
+header .code span {
+  font-size: 120%;
+  font-weight: 900;
+  font-family: "Franklin Gothic Medium", "Arial Narrow", Arial, sans-serif;
+}
+
+
+
+
 
 header .navBar a {
   font-size: 85%;
@@ -434,12 +449,29 @@ header .navBar a {
   text-decoration: none;
 }
 
-header .navBar a:hover {
-  background-color: rgb(236, 236, 237);
+@media (min-width: 748px) {
+  header .navBar {
+    display: flex;
+    align-items: center;
+  }
+  header {
+    padding: 5px;
+  }
+  body {
+    padding-top: 100px;
+  }
+  .mode {
+    display: flex;
+    margin-right: 40px;
+    align-items: center;
+  }
+  header .code {
+    margin-left: 50px;
+  }
 }
 
-header i {
-  font-size: 15px;
+header .navBar a:hover {
+  background-color: rgb(236, 236, 237);
 }
 
 .head1 button {
@@ -557,12 +589,14 @@ p {
   margin: 5px;
 }
 
-
 .skills h2 {
-  font-size: 1.70rem;
+  font-size: 1.7rem;
 }
 
-
+.skills .section {
+  border-radius: 15px;
+  box-shadow: 0 0 10px skyblue;
+}
 
 .section {
   display: flex;
@@ -594,13 +628,15 @@ p {
 }
 .skills-summary details summary::after {
   content: "+";
-  font-size: 20px;
+  font-size: 14px;
+  margin-right: 10px;
   font-weight: bold;
   line-height: 1;
   transition: transform 0.25s ease;
 }
 .skills-summary details[open] summary::after {
   content: "-";
+  font-size: 20px;
   transform: rotate(180deg);
 }
 
@@ -656,10 +692,8 @@ p {
 }
 
 .about-title h2 {
-  font-size: 1.70rem;
+  font-size: 1.7rem;
 }
-
-
 
 .my-profile {
   margin-bottom: 15px;
@@ -727,10 +761,13 @@ p {
   font-size: 85%;
   width: 350px;
   border-radius: 10px;
-  padding: 5px;
+  padding: 15px;
   box-shadow: 0 0 5px rgb(129, 129, 129);
   background-color: rgb(252, 252, 252);
 }
+
+
+
 .hobby {
   display: flex;
   flex-wrap: wrap;
@@ -862,9 +899,6 @@ textarea {
 }
 
 @media (min-width: 748px) {
-  header {
-    padding: 15px;
-  }
   header .navBar a {
     font-size: 100%;
     padding: 15px;
@@ -913,6 +947,11 @@ textarea {
   .margin2 {
     margin: 50px;
   }
+  .skills .section {
+    width: 100%;
+    margin: auto;
+    padding: 10px;
+  }
   .skills .margin2 {
     margin-top: -25px;
     width: 450px;
@@ -922,11 +961,11 @@ textarea {
     width: 400px;
   }
   .paragraph1 .fa-globe {
-    margin-top: -50px;
+    margin-top: -20px;
   }
   .background {
     font-size: 100%;
-    padding: 10px;
+    padding: 20px;
     width: 600px;
   }
   .background b {
@@ -1008,26 +1047,11 @@ textarea {
   .message-container p {
     font-size: 90%;
   }
-  .about-title h2, 
+  .about-title h2,
   .skills h2 {
-    font-size: 2.60rem;
+    font-size: 2.6rem;
   }
 }
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
 
 .agent {
   position: fixed;
@@ -1153,32 +1177,6 @@ textarea {
   cursor: pointer;
 }
 
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
 footer {
   margin-top: 50px;
   font-size: 95%;
@@ -1228,5 +1226,72 @@ footer .flex-footer .listLink a {
   .fa-youtube,
   .fa-github {
     margin-left: 5px;
+  }
+}
+
+/* ===== FADE-UP ON SCROLL (STAGGERED, REPLAYABLE) ===== */
+
+/* Patayin ang inline page-load animation sa #Project lang kapag naka-attach na ang .reveal-up */
+.project-section .content-title .animation1.reveal-up,
+.project-section .content-title .animation2.reveal-up {
+  animation: none;
+}
+
+/* Panimulang state: nakatago at nasa baba ng tamang position */
+.reveal-up,
+.project-section .content-title .reveal-up {
+  opacity: 0;
+  translate: 0 90px;
+  transition: none;
+}
+
+/* Visible state: aakyat nang swabe papunta sa tamang position */
+.reveal-up.is-visible,
+.project-section .content-title .reveal-up.is-visible {
+  opacity: 1;
+  translate: 0 0;
+  transition:
+    opacity 1.2s cubic-bezier(0.22, 1, 0.36, 1) var(--delay, 0s),
+    translate 1.2s cubic-bezier(0.22, 1, 0.36, 1) var(--delay, 0s);
+}
+
+/* Panatilihin ang mabilis na hover scale at dark-mode transitions sa cards */
+.project-card.reveal-up.is-visible,
+.my-profile.reveal-up.is-visible,
+.background.reveal-up.is-visible,
+.contact-card.reveal-up.is-visible {
+  transition:
+    opacity 0.75s cubic-bezier(0.22, 1, 0.36, 1) var(--delay, 0s),
+    translate 0.75s cubic-bezier(0.22, 1, 0.36, 1) var(--delay, 0s),
+    transform 0.25s ease 0s,
+    box-shadow 0.25s ease 0s,
+    background-color 0.35s ease 0s,
+    color 0.35s ease 0s;
+}
+
+/* Iwas huling paglitaw ng globe icon sa desktop habang nagfe-fade-up */
+@media (min-width: 748px) {
+  .paragraph1 {
+    padding-bottom: 20px;
+  }
+
+  .paragraph1 .fa-globe {
+    display: inline-block;
+    margin-top: 0;
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .project-section .content-title .animation1,
+  .project-section .content-title .animation2 {
+    opacity: 1;
+    animation: none;
+  }
+
+  .reveal-up,
+  .project-section .content-title .reveal-up {
+    opacity: 1;
+    translate: none;
+    transition: none;
   }
 }
