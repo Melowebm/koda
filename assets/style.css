@@ -1,3 +1,124 @@
+body {
+  margin: 0;
+  padding: 0;
+  padding-top: 60px;
+  background-color: rgb(250, 249, 249);
+  font-family: "Franklin Gothic Medium", "Arial Narrow", Arial, sans-serif;
+}
+body::before {
+  content: "";
+  position: fixed;
+  top: 0;
+  left: 0;
+  width: 100vw;
+  height: 100vh;
+  z-index: -1;
+  pointer-events: none;
+  will-change: transform;
+  transform: translateZ(0);
+  background-image:
+    radial-gradient(
+      circle 450px at 100% 240px,
+      rgba(104, 205, 245, 0.4) 0%,
+      transparent 50%
+    ),
+    radial-gradient(
+      circle 450px at 20% 640px,
+      rgba(104, 205, 245, 0.4) 0%,
+      transparent 50%
+    );
+  background-repeat: no-repeat;
+}
+
+@media (min-width: 748px) {
+  body::before {
+    content: "";
+    position: fixed;
+    top: 0;
+    left: 0;
+    width: 100vw;
+    height: 100vh;
+    z-index: -1;
+    pointer-events: none;
+    will-change: transform;
+    transform: translateZ(0);
+    background-image:
+      radial-gradient(
+        circle 1000px at 100% 900px,
+        rgba(104, 205, 245, 0.4) 0%,
+        transparent 50%
+      ),
+      radial-gradient(
+        circle 1300px at -20% 40px,
+        rgba(104, 205, 245, 0.4) 0%,
+        transparent 50%
+      );
+    background-repeat: no-repeat;
+  }
+}
+
+html {
+  scroll-behavior: smooth;
+}
+
+:root {
+  interpolate-size: allow-keywords;
+}
+
+::selection {
+  color: rgb(0, 0, 0);
+  background-color: rgba(156, 156, 156, 0.2);
+}
+
+/*Dark mode*/
+html.preload-theme,
+html.preload-theme *,
+html.preload-theme *::before,
+html.preload-theme *::after {
+  transition: none !important;
+}
+
+html.dark-mode {
+  color-scheme: dark;
+}
+
+html.dark-mode {
+  background-color: #0b1120;
+  color: #f8fafc;
+}
+
+html.dark-mode body {
+  background-color: transparent;
+  color: #f8fafc;
+}
+
+html.dark-mode header {
+  background-color: #0f172a;
+  color: #f8fafc;
+  box-shadow: 0 1px 10px rgba(2, 6, 23, 0.7);
+}
+
+html.dark-mode header .navBar a {
+  color: #e2e8f0;
+}
+
+html.dark-mode header .navBar a:hover {
+  background-color: rgba(148, 163, 184, 0.16);
+}
+
+html.dark-mode .my-profile button {
+  color: black;
+}
+
+html.dark-mode .project-card,
+html.dark-mode .my-profile,
+html.dark-mode .background,
+html.dark-mode .contact-card,
+html.dark-mode .section {
+  background-color: #111827;
+  color: #e2e8f0;
+  box-shadow: 0 0 8px rgba(2, 6, 23, 0.65);
+}
 
 html.dark-mode .project-card h3,
 html.dark-mode .project-card p,
