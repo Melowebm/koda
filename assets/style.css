@@ -1,3 +1,15 @@
+*,
+*::before,
+*::after {
+  box-sizing: border-box;
+}
+
+html,
+body {
+  max-width: 100%;
+  overflow-x: clip;
+}
+
 body {
   margin: 0;
   padding: 0;
@@ -10,8 +22,8 @@ body::before {
   position: fixed;
   top: 0;
   left: 0;
-  width: 100vw;
-  height: 100vh;
+  width: 100%;
+  height: 100%;
   z-index: -1;
   pointer-events: none;
   will-change: transform;
@@ -36,8 +48,8 @@ body::before {
     position: fixed;
     top: 0;
     left: 0;
-    width: 100vw;
-    height: 100vh;
+    width: 100%;
+    height: 100%;
     z-index: -1;
     pointer-events: none;
     will-change: transform;
@@ -420,7 +432,6 @@ header {
   font-weight: bold;
   justify-content: space-between;
   color: rgb(4, 4, 4);
-  
   background-color: rgb(255, 255, 255);
   box-shadow: 0 1px 10px rgb(164, 164, 164);
 }
@@ -441,9 +452,6 @@ header .code span {
 header .navBar, .mode {
   margin-right: 20px;
 }
-
-
-
 
 header .navBar a {
   font-size: 85%;
@@ -767,8 +775,6 @@ p {
   box-shadow: 0 0 5px rgb(129, 129, 129);
   background-color: rgb(252, 252, 252);
 }
-
-
 
 .hobby {
   display: flex;
@@ -1296,4 +1302,55 @@ footer .flex-footer .listLink a {
     translate: none;
     transition: none;
   }
+}
+
+/* ===== OVERFLOW FIX (walang binago sa design/kulay/layout) ===== */
+.skills .section,
+.section,
+.skills .group,
+.skills-summary,
+.skills .margin2,
+.paragraph1,
+.project-card,
+.project-card img,
+.about-page,
+.background,
+.my-profile,
+.my-profile img,
+.my-profile button,
+.contact-card,
+.contact-card input[type="text"],
+.contact-card input[type="email"],
+.contact-card textarea {
+  max-width: 100%;
+}
+
+.my-profile img {
+  height: auto;
+}
+
+.skills .group,
+.paragraph1 {
+  min-width: 0;
+}
+
+.span {
+  flex-wrap: wrap;
+}
+
+.status {
+  flex: 1;
+  min-width: 0;
+  max-width: 89px;
+  overflow-wrap: break-word;
+}
+
+@media (min-width: 748px) {
+  .my-profile .my-profile-time .status {
+    max-width: none;
+  }
+}
+
+.contact-card a {
+  overflow-wrap: break-word;
 }
