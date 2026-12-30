@@ -1,7 +1,7 @@
 {
   "@context": "https://schema.org",
-  "@type": "Website",
-  "name": "Janvier",
-  "alternateName": ["Janvier", "Janvier A. Dubduban", "Janvier Dubduban"],
+  "@type": "WebSite",
+  "name": "Koda",
+  "alternateName": ["Janvier", "Koda", "Janvier A. Dubduban", "Janvier Dubduban"],
   "url": "https://koda-ph.vercel.app/"
 }
