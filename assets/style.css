@@ -110,6 +110,21 @@ html.dark-mode .my-profile button {
   color: black;
 }
 
+html.dark-mode .certificate-section .award-title p {
+  color: rgb(215, 215, 215);
+}
+
+html.dark-mode .certificate-container {
+  background-color: rgba(255, 255, 255, 0.1);
+}
+
+html.dark-mode .certificate-container a {
+  color: rgb(0, 0, 0);
+}
+html.dark-mode .certificate-container .cert-details2 a {
+  color: white;
+}
+
 html.dark-mode .project-card,
 html.dark-mode .my-profile,
 html.dark-mode .background,
@@ -437,13 +452,10 @@ header .code span {
   font-weight: 900;
   font-family: "Franklin Gothic Medium", "Arial Narrow", Arial, sans-serif;
 }
-header .navBar, .mode {
+header .navBar,
+.mode {
   margin-right: 20px;
 }
-
-
-
-
 
 header .navBar a {
   font-size: 85%;
@@ -514,7 +526,8 @@ header .navBar a:hover {
   flex-wrap: wrap;
 }
 
-.project-card {
+.project-card,
+.certificate-container a {
   cursor: pointer;
   will-change: transform;
   transition:
@@ -523,8 +536,9 @@ header .navBar a:hover {
     background-color 0.25s ease;
 }
 
-.project-card:hover {
-  transform: scale(1.03);
+.project-card:hover,
+.certificate-container a:hover {
+  transform: scale(1.07);
 }
 
 .project-card {
@@ -768,8 +782,6 @@ p {
   box-shadow: 0 0 5px rgb(129, 129, 129);
   background-color: rgb(252, 252, 252);
 }
-
-
 
 .hobby {
   display: flex;
@@ -1215,12 +1227,18 @@ footer .footer-links a:hover {
 footer .flex-footer .listLink a {
   color: rgb(170, 169, 169);
 }
+footer .claim p {
+  font-style: italic;
+  width: 180px;
+  font-size: 70%;
+}
+
 
 @media (min-width: 748px) {
   footer .flex-footer {
     display: flex;
   }
-  .skill {
+  footer .flex-footer p {
     display: none;
   }
   footer .listLinks .fa-youtube,
@@ -1229,6 +1247,11 @@ footer .flex-footer .listLink a {
   .fa-youtube,
   .fa-github {
     margin-left: 5px;
+  }
+  footer .claim p {
+    display: block;
+    margin-top: -5px;
+    font-size: 100%;
   }
 }
 

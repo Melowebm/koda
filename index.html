@@ -7,7 +7,10 @@
       name="description"
       content="Aspiring Web Developer under the brand name Koda, a 1st year IT Student studied Coding/Programming and an independent Web Developer."
     />
-    <meta property="og:title" content="Koda | Official Website & Web Development Projects" />
+    <meta
+      property="og:title"
+      content="Janvier A Dubduban | Official Website & Web Development Projects"
+    />
     <meta
       property="og:description"
       content="Aspiring Web Developer under the brand name Koda, a 1st year IT Student studied Coding/Programming and an independent Web Developer."
@@ -131,6 +134,82 @@
         border-radius: 15px;
       }
 
+      .certificate-section .award-title {
+        margin: 5px;
+      }
+      .certificate-section .award-title h2 {
+        font-size: 1.7rem;
+      }
+      .certificate-section .award-title p {
+        margin-top: -10px;
+        color: rgb(71, 70, 70);
+        font-size: 85%;
+        padding-bottom: 20px;
+      }
+
+      .certificate {
+        display: flex;
+        justify-content: center;
+        flex-wrap: wrap;
+        gap: 30px;
+      }
+      .certificate-container .cert-details {
+        display: flex;
+        justify-content: space-between;
+        margin: 10px;
+      }
+      .certificate-container .cert-details2 {
+        display: flex;
+        justify-content: space-between;
+        flex-wrap: wrap;
+        margin: 10px;
+      }
+      .certificate-container .cert-details2 a {
+        background-color: transparent;
+        border-radius: 0;
+        text-decoration: none;
+        color: rgb(0, 0, 0);
+      }
+      .certificate-container .cert-details2 p {
+        margin-top: -30px;
+        font-size: 85%;
+        text-decoration: underline;
+      }
+      .certificate-container .cert-details h4,
+      .certificate-container .cert-details p {
+        margin-top: -10px;
+      }
+
+      .certificate-container {
+        display: flex;
+        justify-content: center;
+        flex-direction: column;
+        padding: 16px;
+        width: 300px;
+        background-color: aliceblue;
+        box-shadow: 0 0 5px rgb(192, 192, 192);
+        border-radius: 15px;
+      }
+
+      .certificate-container a {
+        margin: auto;
+        text-align: center;
+        padding: 5px;
+        text-decoration: none;
+        font-weight: bold;
+        background-color: rgb(108, 188, 253);
+        color: rgb(0, 0, 0);
+        border-radius: 8px;
+        width: 200px;
+      }
+
+      .cert-img {
+        width: 100%;
+        max-width: 350px;
+        height: auto;
+        border-radius: 12px;
+      }
+
       @media (min-width: 748px) {
         .home-section .head1 {
           font-size: 150%;
@@ -144,12 +223,22 @@
           max-width: none;
           padding: 26px 24px;
         }
-
         .introduction h2 {
           font-size: 1.95rem;
         }
         .introduction p {
           font-size: 1.02rem;
+        }
+
+        .certificate-section .award-title {
+          margin: 55px;
+        }
+        .certificate-section .award-title h2 {
+          font-size: 260%;
+        }
+        .certificate-section .award-title p {
+          color: rgb(71, 70, 70);
+          font-size: 1.2rem;
         }
       }
 
@@ -182,6 +271,22 @@
         animation-delay: 1.1s;
         opacity: 0;
       }
+      .certificate-section .award-title h2 {
+        animation: fadeIn 0.8s ease forwards;
+        animation-delay: 1.1s;
+        opacity: 0;
+      }
+      .certificate-section .award-title p {
+        animation: fadeIn 0.8s ease forwards;
+        animation-delay: 1.3s;
+        opacity: 0;
+      }
+
+      .certificate-container {
+        animation: fadeIn 0.8s ease forwards;
+        animation-delay: 1.5s;
+        opacity: 0;
+      }
 
       @keyframes fadeIn {
         from {
@@ -204,7 +309,8 @@
       </div>
 
       <nav class="navBar" id="mainNav">
-        <a href="#Home">Home</a>
+        <a href="#">Home</a>
+        <a href="#Certificate">Achievements</a>
         <a href="#Project">Project</a>
         <a href="#Skills">Skills</a>
         <a href="#About">About</a>
@@ -250,8 +356,14 @@
         </p>
 
         <!--Intro buttons-->
-        <a href="#"><button onclick="myFunction()">Explore Projects</button></a>
-        <a href="#"><button onclick="myFunction()">Get in Touch</button></a>
+        <a
+          href="https://github.com/Melowebm?tab=repositories"
+          target="_blank"
+          rel="noopener"
+        >
+          <button type="button">Explore Projects</button>
+        </a>
+        <a href="#Contact"><button type="button">Get in Touch</button></a>
 
         <!--Technology-->
         <div class="tech-stack">
@@ -287,6 +399,77 @@
             started learning this year, focusing on static website development
             as I work toward full stack development.
           </p>
+        </div>
+      </div>
+    </section>
+
+    <!--Certificates-->
+
+    <section id="Certificate" class="certificate-section">
+      <div class="award-title">
+        <h2>Certificates & Achievements</h2>
+        <p>
+          A collection of courses completed and certifications earned as I build
+          my skills in tech and programming.
+        </p>
+      </div>
+
+      <div class="certificate">
+        <div class="certificate-container">
+          <img
+            src="image/sololearn-certificate.png"
+            alt="Sololearn Web Development Certificate"
+            class="cert-img"
+          />
+          <h3>Web Development</h3>
+          <div class="cert-details">
+            <h4>Certificate</h4>
+            <h4>Information</h4>
+          </div>
+
+          <div class="cert-details2">
+            <p>Recipient</p>
+            <p>Janvier A. Dubduban</p>
+          </div>
+
+          <div class="cert-details2">
+            <p>Course</p>
+            <p>Web Development</p>
+          </div>
+
+          <div class="cert-details2">
+            <p>Issuer</p>
+            <p>SoloLearn</p>
+          </div>
+
+          <div class="cert-details2">
+            <p>Certificate ID</p>
+            <p>
+              <a
+                href="https://www.sololearn.com/certificates/CC-6UF8HIN3"
+                target="_blank"
+                rel="noopener"
+                >CC-6UF8HIN3</a
+              >
+            </p>
+          </div>
+
+          <div class="cert-details2">
+            <p>Issue Date</p>
+            <p>December 29, 2026</p>
+          </div>
+
+          <div class="cert-details2">
+            <p>Signatory</p>
+            <p>Yeva Hyusyan, CEO</p>
+          </div>
+
+          <a
+            href="https://www.sololearn.com/en/profile/38053247"
+            target="_blank"
+            rel="noopener"
+            >Visit</a
+          >
         </div>
       </div>
     </section>
@@ -356,11 +539,11 @@
           <div class="project-card">
             <img
               src="image/koda.webp"
-              alt="Koda - Personal web projects"
+              alt="Koda Official Website"
               height="160"
               width="300"
             />
-            <h3>Koda Personal Website</h3>
+            <h3>Official Website</h3>
             <p>
               My personal developer space showcasing coursework, skills, and
               coding practice.
@@ -389,8 +572,8 @@
         Core technologies and workflow tools I actively learn, practice, and use
         as I build responsive websites and personal experiments.
       </p>
-      <br>
-      <br>
+      <br />
+      <br />
 
       <div class="section">
         <!--Container summary-->
@@ -483,13 +666,13 @@
           <div class="image">
             <img
               src="image/developer.jpg"
-              alt="Koda - developer"
+              alt="Janvier Dubduban"
               width="100"
               height="100"
             />
           </div>
 
-          <h3>Koda</h3>
+          <h3>Janvier</h3>
           <p>1st-year BSIT Student & Aspiring Web Developer</p>
 
           <div class="from">
@@ -517,7 +700,7 @@
           <br />
           <br />
 
-          <a href="#">
+          <a href="https://www.sololearn.com/en/profile/38053247">
             <button type="button">Visit</button>
           </a>
         </div>
@@ -602,9 +785,9 @@
           <span> Email:</span>
           <br />
           <a
-            href="mailto:dvkdevteam@gmail.com?subject=Portfolio%20Inquiry&body=Hi%20Janvier%2C%20I%20would%20like%20to%20connect."
+            href="mailto:dubdubanjanvier@gmail.com?subject=Portfolio%20Inquiry&body=Hi%20Janvier%2C%20I%20would%20like%20to%20connect."
           >
-            dvkdevteam@gmail.com
+            dubdubanjanvier@gmail.com
           </a>
           <br />
           <br />
@@ -676,7 +859,7 @@
               type="email"
               id="email"
               name="email"
-              placeholder="dvkdevteam@gmail.com"
+              placeholder="Your email"
               required
             /><br />
 
@@ -708,13 +891,13 @@
 
     <!--AI agent-->
 
-
-    
-
     <div class="agent">
       <div id="koda-chat-box" class="chat-box hidden">
         <div class="chat-header">
-          <span><i class="fa-solid fa-robot"></i> Koda AI</span>
+          <span
+            ><i class="fa-solid fa-robot"></i> Koda AI <br />
+            <i style="font-size: 75%">Powered by Gemini</i></span
+          >
           <div>
             <button type="button" id="clear-chat" title="New chat">
               Clear
@@ -813,6 +996,15 @@
             rel="noopener"
             ><i class="fa-brands fa-facebook"></i
           ></a>
+        </div>
+
+        <div class="claim">
+          <p style="color: grey">
+            Disclaimer: "Koda" is a personal portfolio website created for
+            educational and web development showcase purposes only. It is not
+            affiliated with, endorsed by, or connected to any other companies,
+            brands, or products sharing the same name.
+          </p>
         </div>
       </div>
     </footer>

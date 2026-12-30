@@ -1,4 +1,3 @@
-// ===== GLOBAL ALERT (para sa placeholder buttons) =====
 function myFunction() {
   alert("This feature is not available for now.");
 }
@@ -30,18 +29,18 @@ function getInitialDark() {
   return saved !== null ? saved === "dark" : getSystemPrefersDark();
 }
 
-// I-apply agad sa <html> bago mag-paint ang <body> (iwas white flash)
+
 document.documentElement.classList.toggle("dark-mode", getInitialDark());
 
-// ===== MAIN INIT (gumagana sa <head> kahit may o walang `defer`) =====
+
 function initKodaSite() {
-  // ===== DARK MODE TOGGLE & SYNC =====
+ 
   const themeToggle = document.getElementById("themeToggle");
   const toggleIcon = themeToggle?.querySelector(".toggle-thumb i");
   const toggleText = themeToggle?.querySelector(".toggle-text");
 
   function applyTheme(isDark) {
-    // I-sync pareho ang <html> at <body> para walang ma-stuck na .dark-mode
+  
     document.documentElement.classList.toggle("dark-mode", isDark);
     document.body?.classList.toggle("dark-mode", isDark);
 
@@ -65,7 +64,7 @@ function initKodaSite() {
     saveTheme(nextDark ? "dark" : "light");
   });
 
-  // Auto-sync kapag nagpalit ng theme sa kabilang tab (hal. index.html <-> weathernow.html)
+ 
   window.addEventListener("storage", (event) => {
     if (event.key !== STORAGE_KEY) return;
     if (event.newValue === "dark") {
@@ -77,7 +76,7 @@ function initKodaSite() {
     }
   });
 
-  // Sumunod sa OS/browser theme kapag walang manual choice na naka-save
+ 
   const colorSchemeQuery = window.matchMedia?.("(prefers-color-scheme: dark)");
   colorSchemeQuery?.addEventListener?.("change", (event) => {
     if (getSavedTheme() === null) {
@@ -191,7 +190,7 @@ function initKodaSite() {
     fetchWeather("Labason");
   }
 
-  // ===== AI AGENT (safe kahit wala sa ibang pages) =====
+  
   const toggleBtn = document.getElementById("toggle-chat");
   const closeBtn = document.getElementById("close-chat");
   const clearBtn = document.getElementById("clear-chat");
@@ -347,7 +346,7 @@ if (document.readyState === "loading") {
 
 
 
-// ===== MOBILE HAMBURGER MENU =====
+
   const menuToggle = document.getElementById("menuToggle");
   const mainNav = document.getElementById("mainNav");
   const menuIcon = menuToggle?.querySelector("i");
@@ -391,7 +390,7 @@ if (document.readyState === "loading") {
   }
 
 
-  // ===== FADE-UP ON SCROLL (NORMAL SCROLL, NO WHEEL HIJACK) =====
+  
 function initScrollFadeUp() {
   const prefersReducedMotion = window.matchMedia?.(
     "(prefers-reduced-motion: reduce)",
@@ -401,11 +400,11 @@ function initScrollFadeUp() {
 
   const revealTargets = Array.from(
     document.querySelectorAll(
-      "#Project .content-title h2, #Project .content-title p, #Project .project-card, #Skills .margin1, #Skills .margin2, #Skills .skills-summary, #Skills .paragraph1, #About .about-title h2, #About .about-title p, #About .my-profile, #About .background, #Contact .contact-title h2, #Contact .contact-title p, #Contact .contact-card",
+      "#Project .content-title h2, #Project .content-title p, #Project .project-card, #Skills .margin1, #Skills .margin2, #Skills .skills-summary, #Skills .paragraph1, #About .about-title h2, #About .about-title p, #About .my-profile, #About .background, #Contact .contact-title h2, #Contact .contact-title p, #Contact .contact-card, #Certificate .award-title h2, #Certificate .award-title p, #Certificate .certificate-container ",
     ),
   );
 
-  // Ligtas sa weathernow.html, privacy.html, at terms.html (walang gagawin kung walang match)
+  
   if (!revealTargets.length) return;
 
   const staggerGroups = [
@@ -417,6 +416,8 @@ function initScrollFadeUp() {
     "#About .background",
     "#Contact .contact-title > *",
     "#Contact .contact-card",
+    "#Certificate .award-title > *",
+    "#Certificate .certificate-container",
   ];
 
   staggerGroups.forEach((selector) => {
@@ -433,7 +434,7 @@ function initScrollFadeUp() {
         if (entry.isIntersecting) {
           entry.target.classList.add("is-visible");
         } else if (entry.boundingClientRect.top > 0) {
-          // I-reset lang kapag nasa ibaba na ng screen para umulit pag-scroll ulit pababa
+       
           entry.target.classList.remove("is-visible");
         }
       });
@@ -446,7 +447,7 @@ function initScrollFadeUp() {
 
   revealTargets.forEach((el) => revealObserver.observe(el));
 
-  // Siguraduhing litaw ang pinakababang elements kapag umabot na sa dulo ng page
+
   window.addEventListener(
     "scroll",
     () => {
