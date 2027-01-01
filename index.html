@@ -5,7 +5,7 @@
     <meta name="viewport" content="width=device-width, initial-scale=1.0" />
     <meta
       name="description"
-      content="Personal web developer portfolio of Janvier A. Dubduban (Koda), a 1st-year BSIT student showcasing responsive websites, coding projects, and certificates."
+      content="Personal web developer portfolio of Janvier Dubduban (Koda), a 1st-year BSIT student showcasing responsive websites, coding projects, and certificates."
     />
     <meta
       property="og:title"
@@ -13,7 +13,7 @@
     />
     <meta
       property="og:description"
-      content="Personal web developer portfolio of Janvier A. Dubduban (Koda), a 1st-year BSIT student showcasing responsive websites, coding projects, and certificates."
+      content="Personal web developer portfolio of Janvier Dubduban (Koda), a 1st-year BSIT student showcasing responsive websites, coding projects, and certificates."
     />
 
     <meta
@@ -23,7 +23,7 @@
     <meta property="og:site_name" content="Koda" />
     <meta property="og:url" content="https://koda-ph.vercel.app/" />
 
-    <title>Koda | Janvier A. Dubduban - Web Developer Portfolio</title>
+    <title>Koda | Janvier Dubduban - Web Developer Portfolio</title>
     <script src="assets/script.js" defer></script>
     <link rel="stylesheet" href="assets/style.css" />
     <link rel="canonical" href="https://koda-ph.vercel.app/" />
@@ -46,16 +46,21 @@
           }
         } catch (e) {}
       })();
+    </script>
 
-      fetch("/assets/schema.json")
-        .then((res) => res.json())
-        .then((data) => {
-          const script = document.createElement("script");
-          script.type = "application/ld+json";
-          script.textContent = JSON.stringify(data);
-          document.head.appendChild(script);
-        })
-        .catch((err) => console.error("Schema load error:", err));
+    <script type="application/ld+json">
+      {
+        "@context": "https://schema.org",
+        "@type": "WebSite",
+        "name": "Janvier Portfolio",
+        "alternateName": [
+          "Koda",
+          "Janvier",
+          "Janvier Dubduban",
+          "Janvier A. Dubduban"
+        ],
+        "url": "https://koda-ph.vercel.app/"
+      }
     </script>
 
     <style>
@@ -700,7 +705,12 @@
           <br />
           <br />
 
-          <a href="https://www.sololearn.com/en/profile/38053247">
+          <a
+            href="https://www.sololearn.com/en/profile/38053247"
+            target="_blank"
+            rel="noopener"
+            aria-label="View Sololearn profile"
+          >
             <button type="button">Visit</button>
           </a>
         </div>
