@@ -736,10 +736,9 @@ p {
   margin: auto;
   width: 100px;
   height: 100px;
-  background-color: white;
   padding: 3px;
   border-radius: 10px;
-  box-shadow: 0 0 4px rgb(195, 195, 195);
+  box-shadow: 0 0 10px rgb(195, 195, 195);
 }
 .my-profile img {
   border-radius: 10px;
